@@ -1,0 +1,23 @@
+# Despliegue del FRONTEND en AWS Amplify Hosting (monorepo: la app está en /frontend).
+# El backend sigue en Vercel; en la consola de Amplify define VITE_API_URL y las variables de Supabase.
+version: 1
+applications:
+  - appRoot: frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            # Vite 7 necesita Node 20.19 o superior
+            - nvm install 22
+            - nvm use 22
+            - npm ci
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*

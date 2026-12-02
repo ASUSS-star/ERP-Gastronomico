@@ -1,0 +1,6 @@
+# Cabeceras para AWS Amplify: el service worker se revisa en cada visita
+customHeaders:
+  - pattern: '/sw.js'
+    headers:
+      - key: 'Cache-Control'
+        value: 'no-cache'
